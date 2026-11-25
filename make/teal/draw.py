@@ -23,6 +23,8 @@ def kde(*names):
 # name: design, or (design, other names linked to it)
 DESIGNS = {
     "terminal.svg": terminal,
+    # Kwi, KDE's other terminal: its ghost in silver on the terminal's black tile, apart from Konsole
+    "org.kde.kwi.svg": (lambda: on_mocha(ghost), ["kwi"]),
     # the system's main app: the folders it shows, teal, on the light Latte tile (the base's is a
     # bare folder, like those it shows)
     "system-file-manager.svg": (lambda: on_latte(folder),

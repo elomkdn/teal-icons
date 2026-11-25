@@ -87,6 +87,14 @@ def terminal():
                 f'<path d="M31 39H44" {stroke} stroke="{PAPER}" stroke-opacity=".85" stroke-width="4.2"/>')
 
 
+def ghost(p):
+    """Kwi, a terminal: its ghost, the prompt and the cursor on it in the tile's dark (its own
+    logo, a dark ghost, would vanish on the terminal's black tile)."""
+    body = "M10 28A22 22 0 0 1 54 28V57L43 50.5 32 57 21 50.5 10 57Z"
+    return (f'<path d="{body}" fill="{p.main}" stroke="{p.main}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M20.5 24.5 28.5 32.5 20.5 40.5M33 40.5H44" {ROUND} stroke="{p.ink}" stroke-width="6"/>')
+
+
 def gear(cx, cy, outer, root, teeth, hole):
     """A gear outline with rounded-off teeth, and its hole (even-odd)."""
     pitch = 2 * math.pi / teeth
