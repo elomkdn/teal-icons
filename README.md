@@ -23,7 +23,7 @@ dark desktop.
   is monochrome, like the system's icons around it.
 - **File types**: text and code files are sheets of paper, with the language's mark in its
   color; pictures, music, videos and archives keep a page of their own color.
-- **System icons**: Papirus Dark's action, status and tray icons, in Mocha colors (Mocha text
+- **System icons**: Papirus Dark's action, status and tray icons and its emblems, in Mocha colors (Mocha text
   instead of Papirus's gray, teal instead of its blue, Catppuccin red, yellow and green for
   states). The window buttons' glyphs are Teal's own, bold and centered for round colored
   buttons: a cross, a dash, two corners pulled apart to maximize.
@@ -45,8 +45,8 @@ dark desktop.
 
 - **A release archive**: download `teal-icons.tar.gz` from the
   [releases](https://github.com/elomkdn/teal-icons/releases), extract it, run the installer.
-  The theme is built, Papirus's system icons included: it installs offline, with nothing
-  else.
+  The theme is built, Papirus's system icons and emblems included: it installs offline, with
+  nothing else.
 
   ```bash
   tar -xzf teal-icons.tar.gz
@@ -62,7 +62,8 @@ dark desktop.
 
 Either way, with Python (there on CachyOS), Teal is made at home on your computer: the
 apps you have installed show their own logos and tray icons, and Papirus, if installed,
-covers the icons Teal does not have. The logos given as pictures need `python-pillow`;
+covers the icons Teal does not have; without it, those few fall back to Adwaita's or Breeze's
+look, so Papirus is recommended (`sudo pacman -S papirus-icon-theme`). The logos given as pictures need `python-pillow`;
 without it, Teal's drawings stay. Run the installer again after installing such apps.
 
 ## How it is made

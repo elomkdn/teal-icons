@@ -14,7 +14,7 @@
 - icons drawn for Teal (teal/draw.py) where the base's are missing, wrong or not clean: the
   terminal, Dolphin, the KDE, Qt and CachyOS tools the base gives a generic or borrowed icon (on each computer,
   localize.py puts the apps' own logos in their place, where the app is installed);
-- monochrome icons (actions, statuses, tray, symbolic icons): Papirus-Dark's system folders,
+- monochrome icons (actions, statuses, tray, symbolic icons) and emblems: Papirus-Dark's system folders,
   copied with Catppuccin colors (Mocha text instead of Papirus's gray, teal instead of its
   blue, Catppuccin red, yellow and green for states). GTK apps show these colors as they are,
   KDE apps recolor them with the color scheme. The base's own monochrome icons are removed, and
@@ -116,8 +116,10 @@ def papirus_system_dirs():
     dirs = {}
     for d in ini["Icon Theme"]["Directories"].split(","):
         size, _, context = d.partition("/")
-        if size in ("16x16", "18x18", "22x22", "24x24") and (context in ("actions", "panel", "status")
-                                                                   or context.startswith("symbolic/")):
+        # the emblems at every size: a link's arrow, a read-only lock… on files and launchers,
+        # which would otherwise fall to Adwaita where Papirus is not installed
+        if context == "emblems" or (size in ("16x16", "18x18", "22x22", "24x24")
+                                    and (context in ("actions", "panel", "status") or context.startswith("symbolic/"))):
             dirs[d] = dict(ini[d])
     return dirs
 
@@ -163,7 +165,7 @@ def system_names(dirs):
     """Names of actions and statuses; Papirus's symbolic app, device and file type icons
     (firefox-symbolic…) do not make the full-color ones system icons."""
     return {f.removesuffix(".svg").removesuffix("-symbolic")
-            for d in dirs if not d.endswith(("/apps", "/devices", "/mimetypes", "/places", "/categories"))
+            for d in dirs if not d.endswith(("/apps", "/devices", "/mimetypes", "/places", "/categories", "/emblems"))
             for f in os.listdir(PAPIRUS / d)}
 
 
