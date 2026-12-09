@@ -144,6 +144,7 @@ CATEGORIES = [("Game", "red"), ("AudioVideo", "pink"), ("Audio", "pink"), ("Vide
               ("Education", "lavender"), ("Science", "lavender"), ("Utility", "peach")]
 # where the menu's categories say otherwise
 TILE_HUES = {"cachy-update-blue": "teal",  # the system's updates, filed under Utility
+             "epic-games": None,  # Epic's white lettering on its dark tile
              "utilities-system-monitor": None,  # its green pulse on the dark tile, a monitor's screen
              "obs": "pink"}  # in the README's picture, wherever OBS is not installed: video's color
 MENUS = [Path("/usr/share/applications"), Path.home() / ".local/share/applications",

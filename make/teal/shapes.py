@@ -392,6 +392,17 @@ def haruna():
                 f'<path d="{h}" fill="{PAPER}" fill-rule="evenodd"/>')
 
 
+def epic_games():
+    """Set the base icon's Epic Games lettering on the standard rounded Mocha tile."""
+    from xml.etree import ElementTree
+
+    source = ElementTree.parse(SRC / "epic-games.svg")
+    lettering = source.find(".//*[@id='path8']").attrib["d"]
+    return icon(mocha_tile(), f'<rect {TILE} fill="url(#tile)"/>{rim(MOCHA_RIM)}'
+                f'<path transform="translate(32 32) scale(2.2) translate(-16.95 -16.93)" '
+                f'd="{lettering}" fill="{PAPER}"/>')
+
+
 def cachyos_hello():
     """The base's CachyOS logo, in Catppuccin colors, on the Mocha tile, which becomes the
     system's teal (logos.tint_folder)."""
@@ -572,15 +583,29 @@ def penguin(c, a):
 
 
 def okular():
-    """Okular: the wave and the reading glasses of its logo, on the light Latte tile."""
-    wave = ("M42 11.5c-9.6 2.2-17.4 12-18.6 23.2-.9 8.6 3.9 14.6 10.9 14.6 6 0 11-4 13.9-9.8-3.2 2.8-6.8 4.3-10.1 4.3"
-            "-5.1 0-7.8-4-7.1-10 .8-8.2 4.9-16 11-22.3Z")
-    lens = f'y="30" width="16" height="11" rx="5" fill="{MOCHA["sky"]}" fill-opacity=".75" stroke="{SURFACE0}" stroke-width="2.4"'
-    return icon(vertical("tile", PAPER, PAPER_SHADE) + vertical("wave", MOCHA["sky"], LATTE["blue"], 11, 50),
-                f'<rect {TILE} fill="url(#tile)"/><path d="{wave}" fill="url(#wave)"/>'
-                f'<g transform="rotate(-13 32 34)"><rect x="13.5" {lens}/><rect x="34.5" {lens}/>'
-                f'<path d="M29.5 34c1.6-1.2 3.4-1.2 5 0M13.5 33.5 8.5 32M50.5 33.5 55.5 32" {ROUND} '
-                f'stroke="{SURFACE0}" stroke-width="2.4"/></g>')
+    """Okular's tilted page, blue sweep and silver reading glasses on a rounded white tile."""
+    defs = (diagonal("paper", "#c6c9ce", "#fafafa")
+            + vertical("blue", "#2bb6e8", "#0983bf", 13, 75)
+            + vertical("frames", "#afbdc9", "#788693", 65, 102))
+    page = ('<path fill="#bfc3c7" d="M16.4 22 88.6 8 106.1 98.3 33.9 112.3Z"/>'
+            '<path fill="url(#paper)" d="M16.4 22 88.6 8 103.1 96.3 35.6 110Z"/>'
+            '<path fill="url(#blue)" d="M50.9 15.3 64.3 12.8C54 29 48.1 47 52.1 60.8'
+            ' 55.2 71.4 63.2 73.6 74 70.2 83.6 67.1 91.5 57.5 96 45.7L98.9 60.9'
+            'C90 70.4 77.3 75.5 65.1 75 49.2 74.5 40.6 64 40 51.7 39.4 39 44.1 26.7 50.9 15.3Z"/>')
+    # Cross the dark temples behind the lenses, leaving the bridge and rims in front.
+    temples = ('<g fill="none" stroke-linecap="round">'
+               '<path stroke="#98a4af" stroke-width="3.8" d="M9.3 93.3 28 88.8 M87 73.4 106.3 67.6"/>'
+               '<path stroke="#303236" stroke-width="4.4" d="M14 110.8Q39 82.2 87 72.6'
+               ' M29.3 88.3Q79 73.2 111.3 84.9"/></g>')
+    glasses = ('<g stroke="url(#frames)" stroke-width="3.9" stroke-linejoin="round">'
+               '<path fill="none" d="M49.8 81.7Q57 74.8 64.9 76.6"/>'
+               '<path fill="#d8e2eb" fill-opacity=".24" d="M13.7 90.2C14.6 84.5 30.1 77.7 43 78.8'
+               ' 49.4 79.3 51.9 81.5 51.4 87.5 50.6 94.9 37.7 100.9 26.1 101.4'
+               ' 18.6 101.7 13.6 97.3 13.7 90.2Z'
+               ' M65.2 76.7C68.3 69.4 82.9 63.7 96.5 64.7 102.5 65.1 104 69.6 102.1 75.6'
+               ' 99.4 83.4 85.7 88.9 73.7 87.1 68.1 86.4 64.3 81.3 65.2 76.7Z"/></g>')
+    return icon(defs, f'<rect {TILE} fill="#fff"/><g transform="translate(3.2 3.2) scale(.48)">'
+                f'{page}{temples}{glasses}</g>')
 
 
 # --- a four-pointed star, for the effects and the sparkles -------------------------------------

@@ -43,6 +43,7 @@ DESIGNS = {
     "shelly.svg": lambda: icon(diagonal("tile", PAPER, PAPER_SHADE), f'<rect {TILE} fill="url(#tile)"/>' + symbol(shell, .8)),
     "elisa.svg": (elisa, kde("elisa")[1:]),
     "haruna.svg": (haruna, kde("haruna")[1:]),
+    "epic-games.svg": epic_games,
     "qv4l2.svg": (lambda: on_color(webcam, "sky"), ["qvidcap", "kamoso", "org.kde.kamoso", "cheese", "org.gnome.Cheese"]),
     "gwenview.svg": (lambda: on_color(lens, "pink"), kde("gwenview")[1:]),
     "filelight.svg": (lambda: on_color(rings, "blue"), kde("filelight")[1:] + ["baobab", "org.gnome.baobab"]),
