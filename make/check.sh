@@ -20,6 +20,8 @@ echo "Scripts"
 for f in install.sh dist.sh make/install-base.sh make/check.sh; do bash -n "$f" || bad "$f"; done
 python3 -I -m py_compile make/*.py make/teal/*.py make/generator/catppuccin.py && ok "they parse" || bad "a Python script does not parse"
 
+python3 -I make/test_localize.py || bad "launcher icon paths"
+
 echo "Drawings"
 python3 -I make/teal/draw.py > /dev/null
 python3 -I - <<'EOF' && ok "valid pictures" || bad "a drawing is not a valid picture"

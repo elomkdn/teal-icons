@@ -72,10 +72,12 @@ def keep_launchers_tiles(shell):
     for d in ("/usr/share/applications", os.path.expanduser("~/.local/share/applications"),
               "/var/lib/flatpak/exports/share/applications"):
         for f in glob.glob(f"{d}/*.desktop"):
-            lines = open(f, errors="ignore").read().splitlines()
+            lines = Path(f).read_text(errors="ignore").splitlines()
             if "NoDisplay=true" not in lines:  # a launcher nobody sees keeps nothing
                 launchers |= {line[5:].strip() for line in lines if line.startswith("Icon=")}
     for name in launchers:
+        if not name or "/" in name:
+            continue
         (icons / f"{name}.svg").unlink(missing_ok=True)
 
 

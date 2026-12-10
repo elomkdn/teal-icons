@@ -63,7 +63,7 @@ DESIGNS = {
                                                                     "org.gnome.SystemMonitor"]),
     "LimineSnapperSync.svg": (lambda: on_color(snapshot_back, "teal"), ["limine-snapper-restore", "limine-snapper-sync"]),
     "micro.svg": lambda: on_color(mu, "lavender"),
-    "io.github.Faugus.faugus-launcher.svg": (lambda: on_color(penguin, "mauve"), ["faugus-launcher"]),
+    "io.github.Faugus.faugus-launcher.svg": (faugus, ["faugus-launcher"]),
     "spotify-linux-32.svg": (spotify_tray, [f"spotify-linux-{size}" for size in (16, 22, 24, 48, 64, 128, 256, 512)]),
     # its .desktop file names a picture, not an icon: install.sh adds a local copy naming this one
     "nuvio.svg": nuvio,

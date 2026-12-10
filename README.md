@@ -100,7 +100,7 @@ Teal is a derivative work of:
   Development Team — GPL-3.0, its system icons, copied at build time;
 - the [Catppuccin](https://github.com/catppuccin/palette) palette — MIT.
 
-The apps' logos belong to their projects; Teal only reads them from your system.
+The apps' logos belong to their projects. Teal includes Faugus Launcher’s original logo under its MIT license and reads the other originals from your system.
 
 Teal is an independent project: it is not made by, nor endorsed by, the projects above or
 CachyOS.

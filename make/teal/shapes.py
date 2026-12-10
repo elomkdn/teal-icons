@@ -570,18 +570,6 @@ def qb(c, a):
             f'<path d="M34.6 19V39.6" {ROUND} stroke="{c}" stroke-width="3.6"/>')
 
 
-@enlarged
-def penguin(c, a):
-    """Faugus: its penguin, and the gamepad it holds."""
-    return (f'<path d="M32 13c-7.6 0-12.5 5.8-12.5 12.6 0 3.6 1.3 6.4 3.2 8.4h18.6c1.9-2 3.2-4.8 3.2-8.4 0-6.8-4.9-12.6-12.5-12.6Z" fill="{c}"/>'
-            f'<circle cx="27.6" cy="24.5" r="2.2" fill="{a}"/><circle cx="36.4" cy="24.5" r="2.2" fill="{a}"/>'
-            f'<path d="M29.5 28.6h5L32 31.6Z" fill="{a}"/>'
-            f'<path d="M22.5 34.5h19c4 0 6.2 2.8 6.9 7l.6 3.6c.4 2.6-1.4 4.2-3.4 4.2-1.5 0-2.4-.8-3.2-2.1l-1.4-2.5H23'
-            f'l-1.4 2.5c-.8 1.3-1.7 2.1-3.2 2.1-2 0-3.8-1.6-3.4-4.2l.6-3.6c.7-4.2 2.9-7 6.9-7Z" fill="{c}" stroke="{a}" stroke-width="1.2"/>'
-            f'<path d="M22.5 40h5M25 37.5v5" {ROUND} stroke="{a}" stroke-width="1.8"/>'
-            f'<circle cx="38.5" cy="38.6" r="1.4" fill="{a}"/><circle cx="41.6" cy="41.4" r="1.4" fill="{a}"/>')
-
-
 def okular():
     """Okular's tilted page, blue sweep and silver reading glasses on a rounded white tile."""
     defs = (diagonal("paper", "#c6c9ce", "#fafafa")

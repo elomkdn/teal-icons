@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The apps' own logos, read from the system when the theme is made at home on a computer
-(localize.py): in Catppuccin colors, on Teal's tile. The logos are not redistributed here."""
+(localize.py): in Catppuccin colors, on Teal's tile. The Faugus logo is bundled so it also works on a fresh installation."""
 import subprocess
 import threading
 
@@ -76,6 +76,14 @@ def logo_tile(path, box=40, disc=None, square=False):
     from xml.dom import minidom
     minidom.parseString(svg)  # raises on a logo we could not clean: our drawing stays
     return svg
+
+
+def faugus():
+    """Replace the original logo's outer disc with Teal's rounded tile."""
+    return logo_tile(HERE / "faugus-launcher.svg", disc={
+        "shapes": [r'<circle\b[^>]*\br="435"[^>]*/>'],
+        "tile": (PAPER, PAPER_SHADE), "rim": 0, "box": 48,
+    })
 
 
 def rainbow_letters(path):
@@ -380,7 +388,6 @@ LOGOS = {
     "btrfs-assistant.svg": ["btrfs-assistant"], "org.cachyos.KernelManager.svg": ["org.cachyos.KernelManager"],
     "gwenview.svg": ["gwenview", "org.kde.gwenview"], "kate.svg": ["kate", "org.kde.kate"],
     "kwalletmanager.svg": ["kwalletmanager", "kwalletmanager2"],
-    "io.github.Faugus.faugus-launcher.svg": ["io.github.Faugus.faugus-launcher", "faugus-launcher"],
     "micro.svg": ["micro"],
     "firefox.svg": ["firefox"],
     "hypnotix.svg": ["hypnotix"],
@@ -400,8 +407,6 @@ ROUND_LOGOS = {
     "kate.svg": {"shapes": [r'<circle\b[^>]*url\(#m\)[^>]*/>', r'<ellipse\b[^>]*url\(#l\)[^>]*/>',
                             r'<path\b[^>]*url\(#b\)[^>]*/>'],
                  "tile": (MOCHA["blue"], LATTE["blue"]), "rim": .25, "box": 56},
-    "io.github.Faugus.faugus-launcher.svg": {"shapes": [r'<circle\b[^>]*\br="435"[^>]*/>'],
-                                             "tile": (PAPER, PAPER_SHADE), "rim": 0, "box": 48},
     "micro.svg": {"shapes": [r'<path\b[^>]*\bid="path3"[^>]*/>'],
                   "tile": (LATTE["lavender"], LATTE["blue"]), "rim": .25, "box": 68},
 }
